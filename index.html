@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Mario Bros - Level 1-1</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="arcade-container">
+        <!-- Header Arcade Screen Bezel -->
+        <div class="arcade-header">
+            <div class="game-title">SUPER MARIO BROS.</div>
+            <div class="sound-toggle" id="soundToggle" title="Activar/Desactivar Sonido">
+                <span id="soundIcon">🔊</span> SONIDO
+            </div>
+        </div>
+
+        <!-- Main Game Canvas Area -->
+        <div class="canvas-wrapper">
+            <!-- HUD Overlay -->
+            <div id="hud" class="hud">
+                <div class="hud-item">
+                    <div class="hud-label">MARIO</div>
+                    <div class="hud-value" id="hudScore">000000</div>
+                </div>
+                <div class="hud-item">
+                    <div class="hud-label">COINS</div>
+                    <div class="hud-value"><span class="coin-icon">🪙</span>x<span id="hudCoins">00</span></div>
+                </div>
+                <div class="hud-item">
+                    <div class="hud-label">WORLD</div>
+                    <div class="hud-value">1-1</div>
+                </div>
+                <div class="hud-item">
+                    <div class="hud-label">TIME</div>
+                    <div class="hud-value" id="hudTime">400</div>
+                </div>
+            </div>
+
+            <!-- Canvas Element -->
+            <canvas id="gameCanvas" width="512" height="240"></canvas>
+
+            <!-- Screen Overlays -->
+            <div id="startOverlay" class="screen-overlay">
+                <div class="overlay-card">
+                    <h1>SUPER MARIO BROS</h1>
+                    <p class="subtitle">WORLD 1-1 CLONE</p>
+                    <div class="mario-logo-icon">🍄</div>
+                    <button id="startBtn" class="btn-retro">PRESIONA PARA JUGAR</button>
+                    <div class="controls-guide">
+                        <h3>CONTROLES:</h3>
+                        <p><strong>Moverse:</strong> Flechas ← → / A D</p>
+                        <p><strong>Saltar:</strong> Z / Espacio / Flecha Arriba</p>
+                        <p><strong>Correr / Bola de Fuego:</strong> X / Shift / F</p>
+                        <p><strong>Pausa:</strong> P / Esc</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cardOverlay" class="screen-overlay hidden">
+                <div class="card-content">
+                    <h2>WORLD 1-1</h2>
+                    <div class="lives-display">
+                        <span class="mario-head">👨‍🦰</span> x <span id="livesCount">3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pauseOverlay" class="screen-overlay hidden">
+                <div class="overlay-card">
+                    <h2>PAUSA</h2>
+                    <p>Presiona P para Reanudar</p>
+                </div>
+            </div>
+
+            <div id="gameOverOverlay" class="screen-overlay hidden">
+                <div class="overlay-card">
+                    <h2>GAME OVER</h2>
+                    <button id="restartBtn" class="btn-retro">REINTENTAR</button>
+                </div>
+            </div>
+
+            <div id="winOverlay" class="screen-overlay hidden">
+                <div class="overlay-card">
+                    <h2>¡NIVEL COMPLETADO!</h2>
+                    <p id="winScoreText">SCORE FINAL: 000000</p>
+                    <button id="playAgainBtn" class="btn-retro">JUGAR DE NUEVO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Touch Controls for Mobile / Touchscreens -->
+        <div class="touch-controls">
+            <div class="dpad">
+                <button id="btnLeft" class="touch-btn dpad-left">◄</button>
+                <button id="btnRight" class="touch-btn dpad-right">►</button>
+                <button id="btnDown" class="touch-btn dpad-down">▼</button>
+            </div>
+            <div class="action-buttons">
+                <button id="btnRun" class="touch-btn action-b">B</button>
+                <button id="btnJump" class="touch-btn action-a">A</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts with cache busting query params -->
+    <script src="js/audio.js?v=3"></script>
+    <script src="js/sprites.js?v=3"></script>
+    <script src="js/map.js?v=3"></script>
+    <script src="js/entities.js?v=3"></script>
+    <script src="js/physics.js?v=3"></script>
+    <script src="js/game.js?v=3"></script>
+</body>
+</html>

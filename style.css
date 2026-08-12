@@ -1,0 +1,321 @@
+/* Global Reset & Base Styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: #0b0d19;
+    background-image: 
+        radial-gradient(circle at 50% 20%, rgba(229, 37, 33, 0.15), transparent 70%),
+        radial-gradient(circle at 80% 80%, rgba(252, 152, 56, 0.1), transparent 50%);
+    color: #ffffff;
+    font-family: 'Press Start 2P', cursive, monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 15px;
+}
+
+/* Arcade Cabinet Container */
+.arcade-container {
+    width: 100%;
+    max-width: 960px;
+    background: rgba(18, 22, 36, 0.85);
+    backdrop-filter: blur(12px);
+    border: 3px solid #2a334d;
+    border-radius: 16px;
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.7),
+        0 0 30px rgba(229, 37, 33, 0.2);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Arcade Header */
+.arcade-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    border-bottom: 2px solid #2a334d;
+}
+
+.game-title {
+    font-size: 1.2rem;
+    color: #fce100;
+    text-shadow: 2px 2px 0px #e52521, 4px 4px 0px #000000;
+    letter-spacing: 1px;
+}
+
+.sound-toggle {
+    font-size: 0.7rem;
+    background: #1c2338;
+    border: 2px solid #3d4a70;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sound-toggle:hover {
+    background: #2a334d;
+    border-color: #fce100;
+}
+
+/* Canvas Wrapper */
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 512 / 240;
+    max-height: 70vh;
+    background: #5c94fc; /* Mario Sky Blue */
+    border: 4px solid #000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* HUD Overlay */
+.hud {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+    padding: 0 10px;
+    pointer-events: none;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.hud-label {
+    font-size: 0.75rem;
+    color: #ffffff;
+}
+
+.hud-value {
+    font-size: 0.85rem;
+    color: #ffffff;
+}
+
+.coin-icon {
+    font-size: 0.8rem;
+    margin-right: 4px;
+}
+
+/* Screen Overlays */
+.screen-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    padding: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.screen-overlay.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay-card {
+    background: #181d2e;
+    border: 3px solid #fce100;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    max-width: 90%;
+    box-shadow: 0 0 25px rgba(252, 225, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.overlay-card h1 {
+    font-size: 1.3rem;
+    color: #e52521;
+    text-shadow: 2px 2px 0 #fce100;
+}
+
+.overlay-card h2 {
+    font-size: 1.2rem;
+    color: #fce100;
+}
+
+.subtitle {
+    font-size: 0.7rem;
+    color: #a0aec0;
+}
+
+.mario-logo-icon {
+    font-size: 2.5rem;
+    animation: bounce 1.2s infinite ease-in-out alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+.btn-retro {
+    background: #e52521;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    padding: 12px 24px;
+    border: 3px solid #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #990000;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.btn-retro:hover {
+    background: #ff3b30;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #990000;
+}
+
+.btn-retro:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #990000;
+}
+
+.controls-guide {
+    font-size: 0.55rem;
+    line-height: 1.6;
+    color: #cbd5e0;
+    text-align: left;
+    background: #0f1320;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #2a334d;
+    width: 100%;
+}
+
+.controls-guide h3 {
+    color: #fce100;
+    margin-bottom: 6px;
+    font-size: 0.65rem;
+}
+
+.card-content {
+    font-size: 1.2rem;
+    color: #ffffff;
+    text-align: center;
+}
+
+.lives-display {
+    margin-top: 15px;
+    font-size: 1.5rem;
+}
+
+/* Touch Controls */
+.touch-controls {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.dpad {
+    display: flex;
+    gap: 10px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.touch-btn {
+    width: 55px;
+    height: 55px;
+    background: #2a334d;
+    border: 3px solid #4a5568;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: manipulation;
+    box-shadow: 0 4px 0 #1a202c;
+}
+
+.touch-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #1a202c;
+    background: #3d4a70;
+}
+
+.action-a {
+    background: #e52521;
+    border-color: #ff6b6b;
+    box-shadow: 0 4px 0 #990000;
+}
+
+.action-b {
+    background: #fce100;
+    color: #000;
+    border-color: #fff066;
+    box-shadow: 0 4px 0 #b3a000;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+    .arcade-container {
+        padding: 10px;
+    }
+    .hud-label, .hud-value {
+        font-size: 0.6rem;
+    }
+    .overlay-card h1 {
+        font-size: 1rem;
+    }
+    .overlay-card {
+        padding: 15px;
+    }
+    .touch-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 0.9rem;
+    }
+}
